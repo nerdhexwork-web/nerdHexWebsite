@@ -1,0 +1,118 @@
+{
+  "slug": "skills",
+  "word": "SKILLS",
+  "date": "2026-12-31",
+  "icon": "chat",
+  "video": "₹21,000 crore for creators: 5 free AI skills for your reels",
+  "thumb": "skills.jpg",
+  "title": "Reel Team: 5 AI skills for your Instagram page",
+  "card": "One free file that finds reel ideas, writes scripts, judges them, writes captions and plans your week.",
+  "facts": [
+    "Cost: ₹0",
+    "Setup: about 5 minutes",
+    "1 file, 5 roles"
+  ],
+  "intro": "Reel Team is one file with five roles inside: ideas, script, judge, caption and manager. You add it to Claude once, and it works the same way every time. It fits any topic and any language.",
+  "cost": "**Cost: ₹0.** The file is free, and skills work on [Claude's Free plan](https://support.claude.com/en/articles/12512180-use-skills-in-claude). The Free plan has a usage limit, so a long session can pause until the limit resets.",
+  "download": {
+    "label": "Download reel-team.zip (free)",
+    "url": "https://nerdhexwork-web.github.io/nerdHexWebsite/files/reel-team.zip"
+  },
+  "blocks": [
+    {
+      "type": "warning",
+      "title": "Don't attach the file to a chat",
+      "text": "If you drop the ZIP into a normal chat, Claude only reads it and reviews it. It is not installed. Add it on the Plugins page, as shown in the steps below."
+    },
+    {
+      "type": "steps",
+      "title": "Set it up once",
+      "items": [
+        "**Download the file:** [reel-team.zip](https://nerdhexwork-web.github.io/nerdHexWebsite/files/reel-team.zip). Don't unzip it. A computer is the easiest place to do this.",
+        "**Turn on file creation:** open [claude.ai](https://claude.ai), go to Settings, then Capabilities, and switch on **Code execution and file creation**. In some accounts it is called **Create and edit files**. Skills don't work without it.",
+        "**Upload it:** open [claude.ai/plugins](https://claude.ai/plugins), click **Add**, then **Upload plugin**, and choose the ZIP. If your sidebar says **Customize** instead, open Customize, then Skills, click **+**, then **Create skill**, then **Upload a skill**.",
+        "**Check that it is on:** you should see **Added** next to Reel team. If not, switch **reel-team** on in [your skills list](https://claude.ai/customize/skills/yours)."
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Check that it works",
+      "items": [
+        "Start a **new chat**. Don't attach anything.",
+        "Type: **Use reel-team. Give me 5 reel ideas.**",
+        "It should ask for your page card: topic, audience, language and time zone. If it does, it is installed.",
+        "Send your card, for example: **Topic: easy home cooking. Audience: hostel students in India. Language: Hindi in Roman letters. Time zone: India (IST).** Save it, so you can paste it at the start of new chats."
+      ]
+    },
+    {
+      "type": "table",
+      "title": "What to type",
+      "head": [
+        "You want",
+        "Type this"
+      ],
+      "rows": [
+        [
+          "Ideas",
+          "Give me 5 reel ideas about (your topic)"
+        ],
+        [
+          "Script",
+          "Write a 45-second script for idea 2"
+        ],
+        [
+          "Judge",
+          "Judge and fix this script. (Stay in the same chat. It stops when the script is ready to record.)"
+        ],
+        [
+          "Caption",
+          "Write the caption, hashtags and cover text for this script"
+        ],
+        [
+          "Manager",
+          "Plan my reels for this week"
+        ],
+        [
+          "Everything",
+          "Take this topic to the end: (your topic)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "If something goes wrong",
+      "head": [
+        "Problem",
+        "Fix"
+      ],
+      "rows": [
+        [
+          "Claude reviews the ZIP and doesn't ask for your page card",
+          "It was attached to a chat. Upload it on the Plugins page."
+        ],
+        [
+          "You can't see Skills, or they are greyed out",
+          "Turn on Code execution and file creation in Settings, then Capabilities."
+        ],
+        [
+          "Claude ignores the skill",
+          "Check that it is switched on, then begin your message with \"Use reel-team\"."
+        ],
+        [
+          "The upload fails",
+          "Upload the original ZIP. If your phone or computer unzipped it, download it again."
+        ]
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Good to know",
+      "items": [
+        "It writes and plans. It does not post, make videos or reply to anyone for you.",
+        "Check facts yourself before you post. The judge's score does not predict views.",
+        "Read any skill you download before you switch it on. This one is only text files."
+      ]
+    }
+  ],
+  "checked": "Steps checked against Claude's Help Center on 31 December 2026. Menu names can change."
+}

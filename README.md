@@ -6,7 +6,8 @@ The website for the guides that go with the nerdhexworld videos. One page per vi
 1. Copy `content/_template.json` to `content/<word>.json` and fill it in. `slug` becomes the page address and `word` is the comment word.
 2. Put a square thumbnail in `content/thumbs/` and name it in `thumb`. `video` is the title under it.
 3. Run `node pdf.mjs` to make the PDF in `content/pdf/` (needs Google Chrome). Or put your own PDF there, named `<slug>.pdf`.
-4. Push to `main`. The site rebuilds and publishes itself.
+4. If the guide has a file to download, put it in `content/files/`. It is served at `/files/<name>`. Add `download` (`label`, `url`) to show a download button.
+5. Push to `main`. The site rebuilds and publishes itself.
 
 Block types: `text`, `steps`, `list`, `table`, `warning`, `emergency`, `levels` (the game layout, see `content/cyber.json`).
 Text fields accept `**bold**` and `[link](https://...)`.

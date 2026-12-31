@@ -78,7 +78,7 @@ ${guides.length > 3 ? '<label class="find">Find a video<input id="find" type="se
 const guideView = (g, u, logo) => {
   const lv = levelsOf(g);
   return `<div data-guide="${esc(g.slug)}">${header(u, logo)}<main>
-<div class="w top"><div><span class="word">${esc(g.word)}</span><h1>${esc(g.title)}</h1><p>${md(g.intro)}</p><p>${md(g.cost)}</p>${lv ? `<a class="btn" href="#${g.slug}-l1">Start level 1</a>` : ''}${hasPdf(g) ? `<a class="skip pdf" href="${u.pdf(g.slug)}">Open as PDF</a>` : ''}</div>${lv ? comb(g, true) : ''}</div>
+<div class="w top"><div><span class="word">${esc(g.word)}</span><h1>${esc(g.title)}</h1><p>${md(g.intro)}</p><p>${md(g.cost)}</p>${lv ? `<a class="btn" href="#${g.slug}-l1">Start level 1</a>` : ''}${g.download ? `<a class="btn" href="${esc(g.download.url)}" download>${esc(g.download.label)}</a>` : ''}${hasPdf(g) ? `<a class="skip pdf" href="${u.pdf(g.slug)}">Open as PDF</a>` : ''}</div>${lv ? comb(g, true) : ''}</div>
 ${g.blocks.map(b => block(b, g)).join('\n')}
 <div class="w band"><p class="mute">${md(g.checked)}</p><a href="${u.home}">See all videos</a></div></main>${footer}
 ${lv ? '<div class="bar"><div class="w"><span class="now-xp">0 XP</span><div class="track"><i></i></div><span class="now-rank"></span></div></div>' : ''}</div>`;
@@ -108,7 +108,7 @@ ${l.missions.map(m => `<div class="ms${m.boss ? ' boss' : ''}"><i></i><div><b>${
 };
 fs.mkdirSync(path.join(root, 'print'), { recursive: true });
 for (const g of guides) fs.writeFileSync(path.join(root, 'print', g.slug + '.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(g.title)}</title>${fonts}<style>${rd('src/print.css')}</style></head><body>
-<header><img src="../brand/${site.logo}" alt="nerdhexworld logo"><div><p class="brand">${esc(site.name)}</p><h1>${esc(g.title)}</h1><p>${md(g.intro)}</p><p>${md(g.cost)}</p>${levelsOf(g) && site.siteUrl ? `<p>Play it online and save your score: <a href="${site.siteUrl}${g.slug}/">${esc(site.siteUrl.replace('https://', ''))}${g.slug}</a></p>` : ''}</div></header>
+<header><img src="../brand/${site.logo}" alt="nerdhexworld logo"><div><p class="brand">${esc(site.name)}</p><h1>${esc(g.title)}</h1><p>${md(g.intro)}</p><p>${md(g.cost)}</p>${g.download ? `<p><a href="${esc(g.download.url)}"><strong>${esc(g.download.label)}</strong></a></p>` : ''}${levelsOf(g) && site.siteUrl ? `<p>Play it online and save your score: <a href="${site.siteUrl}${g.slug}/">${esc(site.siteUrl.replace('https://', ''))}${g.slug}</a></p>` : ''}</div></header>
 <main>${g.blocks.map(b => printBlock(b, g)).join('\n')}<p class="mute keep">${md(g.checked)}<br>More guides: <a href="${esc(site.siteUrl || site.instagram)}">${esc((site.siteUrl || site.instagram).replace('https://', ''))}</a></p></main></body></html>`);
 
 const out = path.join(root, 'docs');
@@ -117,6 +117,8 @@ const wr = (f, s) => { const p = path.join(out, f); fs.mkdirSync(path.dirname(p)
 const homeDesc = 'The docs for every nerdhexworld video: links, steps and free resources.';
 wr('index.html', page({ title: site.name, desc: homeDesc, body: homeView({ home: './', guide: s => s + '/', thumb: g => 'thumbs/' + g.thumb, pdf: s => `pdf/${s}.pdf` }, 'logo.svg') }));
 for (const g of guides) wr(`${g.slug}/index.html`, page({ title: g.title, desc: g.card, up: '../', url: g.slug + '/', body: guideView(g, { home: '../', guide: s => `../${s}/`, pdf: s => `../pdf/${s}.pdf` }, '../logo.svg') }));
+const files = path.join(root, 'content/files'); // downloads, served at /files/
+if (fs.existsSync(files)) fs.cpSync(files, path.join(out, 'files'), { recursive: true });
 wr('style.css', css); wr('site.js', js); wr('.nojekyll', '');
 fs.copyFileSync(path.join(root, 'brand', site.logo), path.join(out, 'logo.svg'));
 const th = path.join(root, 'content/thumbs');
