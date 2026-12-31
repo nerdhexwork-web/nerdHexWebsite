@@ -117,6 +117,8 @@ const wr = (f, s) => { const p = path.join(out, f); fs.mkdirSync(path.dirname(p)
 const homeDesc = 'The docs for every nerdhexworld video: links, steps and free resources.';
 wr('index.html', page({ title: site.name, desc: homeDesc, body: homeView({ home: './', guide: s => s + '/', thumb: g => 'thumbs/' + g.thumb, pdf: s => `pdf/${s}.pdf` }, 'logo.svg') }));
 for (const g of guides) wr(`${g.slug}/index.html`, page({ title: g.title, desc: g.card, up: '../', url: g.slug + '/', body: guideView(g, { home: '../', guide: s => `../${s}/`, pdf: s => `../pdf/${s}.pdf` }, '../logo.svg') }));
+const files = path.join(root, 'content/files'); // downloads, served at /files/
+if (fs.existsSync(files)) fs.cpSync(files, path.join(out, 'files'), { recursive: true });
 wr('style.css', css); wr('site.js', js); wr('.nojekyll', '');
 fs.copyFileSync(path.join(root, 'brand', site.logo), path.join(out, 'logo.svg'));
 const th = path.join(root, 'content/thumbs');
