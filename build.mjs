@@ -62,6 +62,9 @@ const header = (u, logo) => `<header class="w head"><a href="${u.home}"><img src
 const footer = `<footer class="w foot"><span>${esc(site.name)}: tech and AI, explained simply.</span><span>Follow on ${insta} for new videos and guides.</span></footer>`;
 
 const thumb = (g, src) => g.thumb ? `<img src="${src(g)}" alt="" width="800" height="800">` : `<span class="nothumb">${icon(g.icon)}<b>${esc(g.word)}</b></span>`;
+const ask = logo => `<dialog id="ask" aria-labelledby="ask-h"><img src="${logo}" alt="" width="96" height="96">
+<div class="s1"><h2 id="ask-h">Follow and like first</h2><p>Follow nerdhexworld and like the video on Instagram. Then come back here to open the PDF.</p><a class="btn ig" href="${esc(site.instagram)}" target="_blank" rel="noopener">Go to Instagram</a></div>
+<div class="s2" hidden><h2>Welcome back</h2><p>Your PDF is ready.</p><a class="btn go" href="#">Open the PDF</a></div></dialog>`;
 const pdfFile = g => path.join(root, 'content/pdf', g.slug + '.pdf');
 const hasPdf = g => fs.existsSync(pdfFile(g));
 const homeView = (u, logo) => `${header(u, logo)}<main>
@@ -73,15 +76,12 @@ ${guides.length > 3 ? '<label class="find">Find a video<input id="find" type="se
 <li>${icon('play')}<h3>Watch the video</h3><p>Get the topic in simple Hindi, with an everyday example.</p></li>
 <li>${icon('target')}<h3>Tap its thumbnail</h3><p>Find the same video on this page and open its PDF.</p></li>
 <li>${icon('book')}<h3>Follow the steps</h3><p>Every guide says what is free and when paying makes sense.</p></li></ol></div></section>
-</main>${footer}
-<dialog id="ask" aria-labelledby="ask-h"><img src="${logo}" alt="" width="96" height="96">
-<div class="s1"><h2 id="ask-h">The docs are free. Want to support us?</h2><p>Like the video and follow nerdhexworld on Instagram. It's optional, and the docs open either way.</p><a class="btn ig" href="${esc(site.instagram)}" target="_blank" rel="noopener">Like and follow on Instagram</a><a class="skip go" href="#">Not now, open the PDF</a></div>
-<div class="s2" hidden><h2>Welcome back</h2><p>Your PDF is ready.</p><a class="btn go" href="#">Open the PDF</a></div></dialog>`;
+</main>${footer}`;
 
 const guideView = (g, u, logo) => {
   const lv = levelsOf(g);
   return `<div data-guide="${esc(g.slug)}">${header(u, logo)}<main>
-<div class="w top"><div><span class="word">${esc(g.word)}</span><h1>${esc(g.title)}</h1><p>${md(g.intro)}</p><p>${md(g.cost)}</p>${lv ? `<a class="btn" href="#${g.slug}-l1">Start level 1</a>` : ''}${hasPdf(g) ? `<a class="skip pdf" href="${u.pdf(g.slug)}">Open as PDF</a>` : ''}</div>${lv ? comb(g, true) : ''}</div>
+<div class="w top"><div><span class="word">${esc(g.word)}</span><h1>${esc(g.title)}</h1><p>${md(g.intro)}</p><p>${md(g.cost)}</p>${lv ? `<a class="btn" href="#${g.slug}-l1">Start level 1</a>` : ''}${hasPdf(g) ? `<a class="skip pdf" href="${u.pdf(g.slug)}" data-ig="${esc(g.reel || site.instagram)}">Open as PDF</a>` : ''}</div>${lv ? comb(g, true) : ''}</div>
 ${g.blocks.map(b => block(b, g)).join('\n')}
 <div class="w band"><p class="mute">${md(g.checked)}</p><a href="${u.home}">See all videos</a></div></main>${footer}
 ${lv ? '<div class="bar"><div class="w"><span class="now-xp">0 XP</span><div class="track"><i></i></div><span class="now-rank"></span></div></div>' : ''}</div>`;
@@ -118,8 +118,8 @@ const out = path.join(root, 'docs');
 fs.rmSync(out, { recursive: true, force: true });
 const wr = (f, s) => { const p = path.join(out, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s) };
 const homeDesc = 'The docs for every nerdhexworld video: links, steps and free resources.';
-wr('index.html', page({ title: site.name, desc: homeDesc, body: homeView({ home: './', guide: s => s + '/', thumb: g => 'thumbs/' + g.thumb, pdf: s => `pdf/${s}.pdf` }, 'logo.svg') }));
-for (const g of guides) wr(`${g.slug}/index.html`, page({ title: g.title, desc: g.card, up: '../', url: g.slug + '/', body: guideView(g, { home: '../', guide: s => `../${s}/`, pdf: s => `../pdf/${s}.pdf` }, '../logo.svg') }));
+wr('index.html', page({ title: site.name, desc: homeDesc, body: homeView({ home: './', guide: s => s + '/', thumb: g => 'thumbs/' + g.thumb, pdf: s => `pdf/${s}.pdf` }, 'logo.svg') + ask('logo.svg') }));
+for (const g of guides) wr(`${g.slug}/index.html`, page({ title: g.title, desc: g.card, up: '../', url: g.slug + '/', body: guideView(g, { home: '../', guide: s => `../${s}/`, pdf: s => `../pdf/${s}.pdf` }, '../logo.svg') + (hasPdf(g) ? ask('../logo.svg') : '') }));
 wr('style.css', css); wr('site.js', js); wr('.nojekyll', '');
 fs.copyFileSync(path.join(root, 'brand', site.logo), path.join(out, 'logo.svg'));
 const th = path.join(root, 'content/thumbs');
@@ -134,7 +134,7 @@ const u = { home: '#home', pdf: s => `${site.siteUrl}pdf/${s}.pdf`, guide: s => 
 const views = [['home', homeView(u, data)], ...guides.map(g => [g.slug, guideView(g, u, data)])];
 fs.writeFileSync(path.join(root, 'preview.html'), `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>nerdhexworld guides</title><meta name="claude:search" content="Preview of the nerdhexworld guides website: a home page with a gallery of video thumbnails that open each video's docs, and the Cyber Hero guide, a six-level cyber security game with missions, boss fights, XP and badges. Dark page with a neon hexagon mascot in sunglasses."><meta name="viewport" content="width=device-width,initial-scale=1">${fonts}<style>${css}</style></head>
-<body>${views.map(([n, h]) => `<div class="view" data-view="${n}"${n === 'home' ? '' : ' hidden'}>${h}</div>`).join('')}
+<body>${views.map(([n, h]) => `<div class="view" data-view="${n}"${n === 'home' ? '' : ' hidden'}>${h}</div>`).join('')}${ask(data)}
 <script>${js}
 {
   const vs = [...document.querySelectorAll('.view')];
