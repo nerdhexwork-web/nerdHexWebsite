@@ -21,6 +21,6 @@ Set `logo` in `site.json` to another file from `brand/` (`nerdhexworld-logo-n.sv
 ## The Instagram step
 A thumbnail opens the video's PDF. Android phones inside Instagram's own browser get the web page instead, because that browser cannot show PDFs.
 
-The first PDF a visitor opens sends them to Instagram to follow and like, and opens when they come back. The site cannot check whether they did. The owner chose this step knowing that Meta's spam policy does not allow pages that require engagement before content; to make it optional again, add a link with class `go` to the first step in `build.mjs`.
+The first PDF a visitor opens asks them to follow and like on Instagram first, with a link to skip. The site cannot check whether they did. Keep the skip link: Meta's spam policy does not allow pages that require engagement before showing content.
 
 All text on the site and in the PDFs is in English. After changing a guide, run `node pdf.mjs` again so its PDF matches.

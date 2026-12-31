@@ -63,7 +63,7 @@ const footer = `<footer class="w foot"><span>${esc(site.name)}: tech and AI, exp
 
 const thumb = (g, src) => g.thumb ? `<img src="${src(g)}" alt="" width="800" height="800">` : `<span class="nothumb">${icon(g.icon)}<b>${esc(g.word)}</b></span>`;
 const ask = logo => `<dialog id="ask" aria-labelledby="ask-h"><img src="${logo}" alt="" width="96" height="96">
-<div class="s1"><h2 id="ask-h">Follow and like first</h2><p>Follow nerdhexworld and like the video on Instagram. Then come back here to open the PDF.</p><a class="btn ig" href="${esc(site.instagram)}" target="_blank" rel="noopener">Go to Instagram</a></div>
+<div class="s1"><h2 id="ask-h">Please follow and like first</h2><p>Follow nerdhexworld and like the video on Instagram. Then come back here to open the PDF.</p><a class="btn ig" href="${esc(site.instagram)}" target="_blank" rel="noopener">Go to Instagram</a><a class="skip go" href="#">Skip and open the PDF</a></div>
 <div class="s2" hidden><h2>Welcome back</h2><p>Your PDF is ready.</p><a class="btn go" href="#">Open the PDF</a></div></dialog>`;
 const pdfFile = g => path.join(root, 'content/pdf', g.slug + '.pdf');
 const hasPdf = g => fs.existsSync(pdfFile(g));
