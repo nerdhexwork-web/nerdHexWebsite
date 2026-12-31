@@ -33,9 +33,6 @@ a:hover{color:var(--lime)}
 .open{color:var(--mint);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .many{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .many .card>div{padding:12px;align-self:start}.many .card h3{font-size:18px}.many .card .mute{display:none}
-dialog{width:min(430px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;padding:20px 24px 14px;background:var(--up);color:var(--ink);text-align:center}
-dialog::backdrop{background:rgb(4 6 11/.82)}
-dialog img{border-radius:50%}dialog h2{font-size:26px;margin:8px 0 10px}dialog .btn{width:100%}
 .skip{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:6px;color:var(--ink)}
 .word{display:inline-block;background:var(--mint);color:#0a0d14;font-weight:700;font-size:16px;padding:3px 12px}
 .facts{display:flex;flex-wrap:wrap;gap:4px 20px;padding:0;margin:0 0 18px;list-style:none;font-weight:500}
