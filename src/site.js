@@ -43,4 +43,33 @@
     for (const li of document.querySelectorAll('.cards li')) n += !(li.hidden = !li.dataset.q.includes(q));
     document.getElementById('none').hidden = n > 0;
   });
+
+  // First click on a video: ask for a like and follow. It is a request, never a lock,
+  // because Meta's spam policy bans pages that require engagement before showing content.
+  const ask = document.getElementById('ask');
+  if (ask && ask.showModal) {
+    const get = k => { try { return localStorage.getItem(k) } catch { return null } };
+    const set = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch {} };
+    let seen = get('nhw:asked');
+    const step = n => { ask.querySelector('.s1').hidden = n !== 1; ask.querySelector('.s2').hidden = n !== 2 };
+    const open = (href, n) => { ask.querySelectorAll('.go').forEach(a => a.href = href); step(n); if (!ask.open) ask.showModal() };
+    for (const c of document.querySelectorAll('.card')) c.addEventListener('click', e => {
+      if (seen || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      ask.querySelector('.ig').href = c.dataset.ig;
+      open(c.getAttribute('href'), 1);
+    });
+    const finish = () => { seen = '1'; set('nhw:asked', '1'); set('nhw:next', null) };
+    ask.querySelector('.ig').addEventListener('click', () => {
+      const next = ask.querySelector('.go').getAttribute('href');
+      seen = '1'; set('nhw:asked', '1'); set('nhw:next', next);
+      setTimeout(() => step(2), 300);
+    });
+    ask.querySelectorAll('.go').forEach(a => a.addEventListener('click', () => { finish(); ask.close() }));
+    ask.addEventListener('click', e => { if (e.target === ask) ask.close() });
+    ask.addEventListener('close', () => set('nhw:next', null));
+    // Some in-app browsers open Instagram in this same tab: greet them when they come back.
+    const next = get('nhw:next');
+    if (next && [...document.querySelectorAll('.card')].some(c => c.getAttribute('href') === next)) open(next, 2);
+  }
 }

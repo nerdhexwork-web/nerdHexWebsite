@@ -20,13 +20,23 @@ a:hover{color:var(--lime)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;background:var(--lime);color:#0a0d14;font-weight:700;font-size:18px;text-decoration:none;border:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);cursor:pointer}
 .btn:hover{background:var(--mint);color:#0a0d14}
 .mute{color:var(--mute)}
-.hero{display:grid;gap:8px 40px;align-items:center;padding-block:8px 48px}
-.hero img{width:min(78vw,300px);aspect-ratio:1;margin:-14px auto -6px;display:block;-webkit-mask:radial-gradient(closest-side,#000 82%,transparent);mask:radial-gradient(closest-side,#000 82%,transparent)}
+.hero{display:grid;gap:8px 40px;align-items:center;padding-block:4px 36px}
+.hero img{width:min(56vw,220px);aspect-ratio:1;margin:-14px auto -6px;display:block;-webkit-mask:radial-gradient(closest-side,#000 82%,transparent);mask:radial-gradient(closest-side,#000 82%,transparent)}
 .hero p{margin:16px 0 22px;font-size:19px;color:var(--mute)}
 .cards{display:grid;gap:20px;list-style:none;margin:0;padding:0}
-.card{display:grid;gap:22px;padding:24px;background:var(--bg);text-decoration:none;color:var(--ink);height:100%}
+.card{display:grid;align-content:start;background:var(--bg);text-decoration:none;color:var(--ink);height:100%}
+.card>img,.nothumb{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.nothumb{display:grid;place-content:center;justify-items:center;gap:10px;background:var(--grad);color:#0a0d14;font:700 clamp(20px,4vw,30px) "Chakra Petch",sans-serif}.nothumb svg{width:40%}
+.card>div{padding:20px;align-self:center}
+.card h3{font-size:clamp(23px,3vw,34px);margin:0 0 10px;text-wrap:balance}
 .card:hover{color:var(--ink)}.card:hover h3{color:var(--lime)}
-.card h3{font-size:clamp(23px,3.4vw,32px);margin:12px 0 8px}
+.open{color:var(--mint);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.many{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.many .card>div{padding:12px;align-self:start}.many .card h3{font-size:18px}.many .card .mute{display:none}
+dialog{width:min(430px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;padding:20px 24px 14px;background:var(--up);color:var(--ink);text-align:center}
+dialog::backdrop{background:rgb(4 6 11/.82)}
+dialog img{border-radius:50%}dialog h2{font-size:26px;margin:8px 0 10px}dialog .btn{width:100%}
+.skip{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:6px;color:var(--ink)}
 .word{display:inline-block;background:var(--mint);color:#0a0d14;font-weight:700;font-size:16px;padding:3px 12px}
 .facts{display:flex;flex-wrap:wrap;gap:4px 20px;padding:0;margin:0 0 18px;list-style:none;font-weight:500}
 .facts li{display:flex;align-items:center;gap:8px}
@@ -90,10 +100,10 @@ td{border-top:1px solid var(--line);padding:14px 16px 14px 0;vertical-align:top;
 .steps li::before{content:counter(s);width:44px;aspect-ratio:.866;clip-path:var(--hex);background:var(--mint);color:#0a0d14;display:grid;place-items:center;font:700 19px "Chakra Petch",sans-serif}
 .sos{background:#d81f3a}.sos a{color:#fff}.sos .w{display:grid;gap:18px 48px;align-items:center}.sos p{margin:0}.sos .btn{background:#fff;color:#a50f27;font-size:26px;padding-inline:36px;justify-self:start}
 @media(min-width:760px){
-.hero{grid-template-columns:1.15fr 1fr;min-height:min(560px,78vh)}.hero img{order:2;width:100%;max-width:470px}
+.hero{grid-template-columns:1.15fr 1fr;min-height:min(400px,56vh)}.hero img{order:2;width:100%;max-width:340px}
 .how{grid-template-columns:repeat(3,1fr)}
-.cards.many{grid-template-columns:1fr 1fr}
-.cards:not(.many) .card{grid-template-columns:1.1fr 1fr;align-items:center;padding:40px}
+.many{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.many .card>div{padding:18px}.many .card h3{font-size:22px}
+.cards:not(.many) .card{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.cards:not(.many) .card>div{padding:40px}
 .top{grid-template-columns:1.1fr 1fr}
 .level{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
 .ranks{grid-template-columns:repeat(4,1fr)}
