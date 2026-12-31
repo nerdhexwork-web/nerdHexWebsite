@@ -27,7 +27,7 @@
         "**Download the file:** [reel-team.zip](https://nerdhexwork-web.github.io/nerdHexWebsite/files/reel-team.zip). Don't unzip it. A computer is the easiest place to do this.",
         "**Turn on file creation:** open [claude.ai](https://claude.ai), go to Settings, then Capabilities, and switch on **Code execution and file creation**. In some accounts it is called **Create and edit files**. Skills don't work without it.",
         "**Upload it:** open [claude.ai/plugins](https://claude.ai/plugins), click **Add**, then **Upload plugin**, and choose the ZIP. If your sidebar says **Customize** instead, open Customize, then Skills, click **+**, then **Create skill**, then **Upload a skill**.",
-        "**Switch it on:** open [your skills list](https://claude.ai/customize/skills/yours) and turn on **reel-team**."
+        "**Check that it is on:** you should see **Added** next to Reel team. If not, switch **reel-team** on in [your skills list](https://claude.ai/customize/skills/yours)."
       ]
     },
     {
