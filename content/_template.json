@@ -1,0 +1,18 @@
+{
+  "slug": "newword",
+  "word": "NEWWORD",
+  "date": "2027-01-15",
+  "icon": "terminal",
+  "title": "Guide ka title",
+  "card": "Home page card par ek line.",
+  "facts": ["Kharcha: ₹0", "10 minute"],
+  "intro": "Guide kis baare mein hai, do line mein.",
+  "cost": "**Kharcha: ₹0.** Kya free hai aur kya paid.",
+  "blocks": [
+    { "type": "steps", "title": "Kaise karein", "items": ["Pehla step, [link](https://example.com) ke saath", "Doosra step"] },
+    { "type": "text", "title": "Heading", "text": "Normal paragraph. **Bold** bhi chalta hai." },
+    { "type": "table", "title": "Free ya paid?", "head": ["Situation", "Kya karo"], "rows": [["A", "B"]] },
+    { "type": "warning", "title": "Dhyan rakho", "text": "Zaroori warning." }
+  ],
+  "checked": "Links kab check kiye gaye."
+}

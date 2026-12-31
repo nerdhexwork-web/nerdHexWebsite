@@ -1,0 +1,63 @@
+{
+  "slug": "cyber",
+  "word": "CYBER",
+  "date": "2026-12-30",
+  "icon": "shield",
+  "title": "Cyber Hero: 6 levels, zero se shuru",
+  "card": "Cyber security ko game ki tarah seekho. Har level mein missions, ek boss fight aur ek badge.",
+  "facts": ["Kharcha: ₹0", "Lagbhag 4 mahine", "6 levels, 2,000 XP"],
+  "intro": "Cyber security ko ek game ki tarah seekho. 6 levels hain, har level mein kuch missions aur ek boss fight. Boss hara diya, toh badge tumhara aur agla level khul gaya. Roz 1 ghanta do, toh lagbhag 4 mahine lagenge.",
+  "cost": "**Kharcha: ₹0.** Level 1 se 6 tak sab kuch free mein ho sakta hai. Paisa kab dena chahiye, woh har level mein likha hai.",
+  "blocks": [
+    { "type": "warning", "title": "Game ka ek hi rule hai", "text": "Sirf is guide ke labs ya apne khud ke device par practice karo. Bina permission kisi ka system hack karna crime hai. Saza: 3 saal tak jail, ₹5 lakh tak fine, ya dono ([IT Act, Section 66](https://www.taxmann.com/post/blog/section-66-of-it-act))." },
+    { "type": "levels", "levels": [
+      { "badge": "Rookie", "icon": "eye", "learn": "Attack kya hota hai, khud ko safe kaise rakhein", "time": "Week 1–2", "cost": "Free",
+        "missions": [
+          { "xp": 50, "text": "[Cyber Security in Hindi, Great Learning](https://www.mygreatlearning.com/academy/learn-for-free/courses/introduction-to-cyber-security-in-hindi) dekho (2.25 ghante, Hindi)" },
+          { "xp": 50, "text": "[Introduction to Cybersecurity, Cisco](https://www.netacad.com/courses/introduction-to-cybersecurity) karo (6 ghante)" },
+          { "xp": 100, "boss": true, "text": "Apne email aur bank app par alag password aur two-step login lagao, aur ghar mein ek insaan ko bhi sikhao" } ],
+        "money": "Nahi. Great Learning ka certificate paid hai. Seekhne ke liye uski zaroorat nahi." },
+      { "badge": "Signal Catcher", "icon": "signal", "learn": "Computers aapas mein baat kaise karte hain", "time": "Week 3–6", "cost": "Free",
+        "missions": [
+          { "xp": 50, "text": "[What is Networking?, TryHackMe](https://tryhackme.com/room/whatisnetworking) khelo (30 minute)" },
+          { "xp": 100, "text": "[Networking Basics, Cisco](https://www.netacad.com/courses/networking-basics) karo (22 ghante, thoda thoda roz)" },
+          { "xp": 100, "boss": true, "text": "Kisi dost ko 2 minute mein samjhao ki website kholne par kya hota hai. Isme IP address, DNS aur router teeno aane chahiye" } ],
+        "money": "Nahi. TryHackMe ke free rooms yahan kaafi hain." },
+      { "badge": "Terminal Ninja", "icon": "terminal", "learn": "Linux aur command line", "time": "Week 7–8", "cost": "Free",
+        "missions": [
+          { "xp": 100, "text": "[Linux for Hackers, NetworkChuck](https://www.youtube.com/playlist?list=PLIhvC56v63IJIujb5cyE13oLuyORZpdkL) dekho (YouTube, 10 videos)" },
+          { "xp": 100, "text": "[Bandit, OverTheWire](https://overthewire.org/wargames/bandit/) shuru karo. Yeh sach mein ek game hai, bilkul beginners ke liye" },
+          { "xp": 150, "boss": true, "text": "Bandit ka level 10 paar karo, bina solution dekhe" } ],
+        "money": "Nahi. Naya laptop bhi mat kharido." },
+      { "badge": "Shield Bearer", "icon": "shield", "learn": "Password, encryption, defence", "time": "Week 9–11", "cost": "Free",
+        "missions": [
+          { "xp": 100, "text": "[Security-101, Microsoft](https://github.com/microsoft/Security-101) padho (GitHub repo, 8 modules, har module mein quiz)" },
+          { "xp": 150, "text": "[Security+ course, Professor Messer](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/) dekho (121 videos, 15 ghante)" },
+          { "xp": 150, "boss": true, "text": "Security-101 ke saare quiz pass karo aur apne haath se ek page ke notes banao" } ],
+        "money": "Abhi nahi. Security+ ka exam India mein lagbhag [₹34,000 se ₹37,000](https://www.macksofytrainings.com/comptia-security-plus-cost-india-2026/) ka hai. Tabhi do jab job ke liye certificate chahiye ho." },
+      { "badge": "Web Hunter", "icon": "target", "learn": "Website kaise tootti hai aur kaise bachti hai", "time": "Week 12–15", "cost": "Free",
+        "missions": [
+          { "xp": 50, "text": "[OWASP Top 10](https://owasp.org/Top10/2025/0x00_2025-Introduction/) padho, yani websites ke 10 sabse bade khatre" },
+          { "xp": 150, "text": "[Web Security Academy, PortSwigger](https://portswigger.net/web-security) ke labs karo. SQL injection se shuru karo" },
+          { "xp": 200, "boss": true, "text": "[OWASP Juice Shop](https://github.com/juice-shop/juice-shop) apne laptop par chalao (GitHub repo). Yeh jaan-boojhkar kamzor banayi gayi dukaan hai. Iske 5 challenges todo" } ],
+        "money": "Nahi. PortSwigger Academy [poori free](https://portswigger.net/web-security) hai." },
+      { "badge": "Flag Captor", "icon": "flag", "learn": "Asli challenges, apna career path", "time": "Week 16 se", "cost": "Free, paid optional",
+        "missions": [
+          { "xp": 100, "text": "[picoCTF](https://picoctf.org/get_started.html) par account banao aur picoGym ke 10 challenges solve karo" },
+          { "xp": 100, "text": "Atak jao toh [John Hammond ke picoCTF videos](https://www.youtube.com/playlist?list=PL1H1sBF1VAKUbRWMCzEBi61Z_7um7V5Sd) dekho (YouTube, 51 videos)" },
+          { "xp": 200, "boss": true, "text": "Apna side chuno. **Defender** attack pakadta hai. **Tester** company ki permission lekar kamzori dhoondhta hai. Phir apne solved challenges ka ek GitHub page banao, wahi tumhara portfolio hai" } ],
+        "money": "Optional. Poora guided path chahiye, toh TryHackMe Premium lagbhag [$17–18 mahina ya $126–134 saal](https://hackerdna.com/blog/tryhackme-pricing) ka hai. India ka price checkout par dekho." } ],
+      "ranks": [ { "from": 0, "name": "Beginner" }, { "from": 200, "name": "Learner" }, { "from": 800, "name": "Defender" }, { "from": 1600, "name": "Cyber Hero" } ] },
+    { "type": "text", "title": "Level 6 ke baad", "text": "Aage badhna ho, toh [90 Days of Cyber Security](https://github.com/farhanashrafdev/90DaysOfCyberSecurity) (GitHub repo) follow karo. Isme Python, cloud aur job ki taiyari bhi hai." },
+    { "type": "table", "title": "Paisa kab dena sahi hai?", "head": ["Situation", "Kya karo"], "rows": [
+      ["Abhi shuru kar rahe ho", "₹0. Pehle Level 3 tak jao aur dekho maza aa raha hai ya nahi"],
+      ["Free rooms khatam, guided path chahiye", "1 mahine ka TryHackMe Premium lekar dekho, saal ka nahi"],
+      ["Job ke liye certificate chahiye", "Security+ ya koi aur exam, par Level 4 ke baad. Pehle job posts mein dekho kaunsa maanga ja raha hai"],
+      ["Koi mehnga “hacker bano” course bech raha hai", "Ruko. Pehle yeh 6 free levels poore karo"] ] },
+    { "type": "list", "title": "Certificate lene se pehle do baatein", "items": [
+      "Security+ ka SY0-701 exam English mein 11 June 2027 ko band hone wala hai. Naya version SY0-801 aa chuka hai ([details](https://www.cisnet.ca/blog/security-plus-sy0-701-vs-sy0-801)).",
+      "Purane videos ISC2 Certified in Cybersecurity ko free batate hain. ISC2 ne us [free offer ko khatam karne](https://www.isc2.org/Insights/2026/04/one-million-certified-cyber-conclusion) ki ghoshna ki hai, toh pehle price check karo." ] },
+    { "type": "emergency", "title": "Emergency button", "phone": "1930", "text": "Bank account mein anjaan transaction dikhe, toh turant bank ko batao aur **1930** par call karo. 1 January 2027 se, third-party breach mein 5 din ke andar bank ko batane par tumhari zero liability hai ([RBI](https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&Mode=0))." }
+  ],
+  "checked": "Prices aur links 30 December 2026 ko check kiye gaye. Kharidne se pehle official site par price dekh lo."
+}
