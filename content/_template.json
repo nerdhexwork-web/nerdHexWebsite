@@ -3,19 +3,50 @@
   "word": "NEWWORD",
   "date": "2027-01-15",
   "icon": "terminal",
-  "video": "Reel ka title",
+  "video": "Title of the video",
   "thumb": "newword.jpg",
   "reel": "https://www.instagram.com/reel/...",
-  "title": "Guide ka title",
-  "card": "Home page card par ek line.",
-  "facts": ["Kharcha: ₹0", "10 minute"],
-  "intro": "Guide kis baare mein hai, do line mein.",
-  "cost": "**Kharcha: ₹0.** Kya free hai aur kya paid.",
-  "blocks": [
-    { "type": "steps", "title": "Kaise karein", "items": ["Pehla step, [link](https://example.com) ke saath", "Doosra step"] },
-    { "type": "text", "title": "Heading", "text": "Normal paragraph. **Bold** bhi chalta hai." },
-    { "type": "table", "title": "Free ya paid?", "head": ["Situation", "Kya karo"], "rows": [["A", "B"]] },
-    { "type": "warning", "title": "Dhyan rakho", "text": "Zaroori warning." }
+  "title": "Title of the guide",
+  "card": "One line for the home page.",
+  "facts": [
+    "Cost: ₹0",
+    "10 minutes"
   ],
-  "checked": "Links kab check kiye gaye."
+  "intro": "What this guide is about, in two lines.",
+  "cost": "**Cost: ₹0.** What is free and what is paid.",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "How to do it",
+      "items": [
+        "First step, with a [link](https://example.com)",
+        "Second step"
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Heading",
+      "text": "A normal paragraph. **Bold** works too."
+    },
+    {
+      "type": "table",
+      "title": "Free or paid?",
+      "head": [
+        "Your situation",
+        "What to do"
+      ],
+      "rows": [
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Be careful",
+      "text": "An important warning."
+    }
+  ],
+  "checked": "When the links were checked."
 }

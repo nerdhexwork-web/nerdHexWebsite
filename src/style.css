@@ -109,3 +109,4 @@ td{border-top:1px solid var(--line);padding:14px 16px 14px 0;vertical-align:top;
 .ranks{grid-template-columns:repeat(4,1fr)}
 .sos .w{grid-template-columns:1fr auto}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.pdf{display:inline-flex;margin:0 0 0 18px}

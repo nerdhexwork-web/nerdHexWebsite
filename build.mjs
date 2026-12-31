@@ -49,9 +49,9 @@ const block = (b, g) => {
       return `<div class="w">${b.levels.map((l, i) => `<section class="level" id="${g.slug}-l${i + 1}" data-badge="${esc(l.badge)}">
 <div class="id"><div class="badge">${icon(l.icon)}</div><div><h2>Level ${i + 1}: ${esc(l.badge)}</h2><p>${esc(l.learn)}</p><p class="mute">${esc(l.time)} · ${esc(l.cost)}</p></div></div>
 <div><ul class="ms">${l.missions.map((m, j) => `<li${m.boss ? ' class="boss"' : ''}><label class="m"><input type="checkbox" id="${g.slug}-l${i + 1}m${j + 1}" data-xp="${m.xp}"><span><span class="xp">${m.boss ? 'Boss fight, ' : ''}+${m.xp} XP</span>${md(m.text)}</span></label></li>`).join('')}</ul>
-<p class="won" role="status"></p><p><strong>Paisa?</strong> ${md(l.money)}</p></div></section>`).join('')}</div>
-<section class="band up"><div class="w"><h2>Tumhara score</h2><ul class="ranks">${b.ranks.map((r, i) => `<li data-from="${r.from}" data-name="${esc(r.name)}">${esc(r.name)}<span>${f(r.from)}–${f(b.ranks[i + 1] ? b.ranks[i + 1].from - 1 : max)} XP</span></li>`).join('')}</ul>
-<p class="mute">Tumhara score isi browser mein save hota hai.</p><button class="quiet reset" type="button">Score zero karo</button></div></section>`;
+<p class="won" role="status"></p><p><strong>Worth paying?</strong> ${md(l.money)}</p></div></section>`).join('')}</div>
+<section class="band up"><div class="w"><h2>Your score</h2><ul class="ranks">${b.ranks.map((r, i) => `<li data-from="${r.from}" data-name="${esc(r.name)}">${esc(r.name)}<span>${f(r.from)}–${f(b.ranks[i + 1] ? b.ranks[i + 1].from - 1 : max)} XP</span></li>`).join('')}</ul>
+<p class="mute">Your score is saved in this browser.</p><button class="quiet reset" type="button">Reset score</button></div></section>`;
     }
     default: throw Error(`${g.slug}: unknown block type "${b.type}"`);
   }
@@ -59,58 +59,81 @@ const block = (b, g) => {
 
 const insta = `<a href="${esc(site.instagram)}" target="_blank" rel="noopener">Instagram</a>`;
 const header = (u, logo) => `<header class="w head"><a href="${u.home}"><img src="${logo}" alt="" width="44" height="44">${esc(site.name)}</a>${insta}</header>`;
-const footer = `<footer class="w foot"><span>${esc(site.name)}: tech aur AI, simple Hindi mein.</span><span>Naye videos aur guides ke liye ${insta} par follow karo.</span></footer>`;
+const footer = `<footer class="w foot"><span>${esc(site.name)}: tech and AI, explained simply.</span><span>Follow on ${insta} for new videos and guides.</span></footer>`;
 
 const thumb = (g, src) => g.thumb ? `<img src="${src(g)}" alt="" width="800" height="800">` : `<span class="nothumb">${icon(g.icon)}<b>${esc(g.word)}</b></span>`;
+const pdfFile = g => path.join(root, 'content/pdf', g.slug + '.pdf');
+const hasPdf = g => fs.existsSync(pdfFile(g));
 const homeView = (u, logo) => `${header(u, logo)}<main>
-<section class="w hero"><img src="${logo}" alt="nerdhexworld logo"><div><h1>Har video ke docs, ek jagah.</h1><p>Video ke thumbnail par click karo. Links, steps aur free resources simple Hinglish mein mil jaayenge.</p></div></section>
+<section class="w hero"><img src="${logo}" alt="nerdhexworld logo"><div><h1>The docs for every video, in one place.</h1><p>Tap a video's thumbnail to open its PDF, with the links, steps and free resources.</p></div></section>
 <section class="band up" id="videos"><div class="w"><h2>Videos</h2>
-${guides.length > 3 ? '<label class="find">Video dhoondho<input id="find" type="search" autocomplete="off" placeholder="Topic ya comment word"></label><p id="none" hidden>Koi video nahi mila. Spelling check karo.</p>' : ''}
-<ul class="cards${guides.length > 1 ? ' many' : ''}">${guides.map(g => `<li data-q="${esc((g.word + ' ' + g.video + ' ' + g.title + ' ' + g.card).toLowerCase())}"><a class="card" href="${u.guide(g.slug)}" data-ig="${esc(g.reel || site.instagram)}">${thumb(g, u.thumb)}<div><h3>${esc(g.video)}</h3><p class="mute">${esc(g.card)}</p><span class="open">Docs dekho</span></div></a></li>`).join('')}</ul></div></section>
-<section class="band"><div class="w"><h2>Yeh page kaise kaam karta hai</h2><ol class="how">
-<li>${icon('play')}<h3>Reel dekho</h3><p>Topic simple Hindi mein samjho, ek example ke saath.</p></li>
-<li>${icon('target')}<h3>Thumbnail dabao</h3><p>Usi video ka thumbnail yahan dhoondho aur us par click karo.</p></li>
-<li>${icon('book')}<h3>Docs follow karo</h3><p>Kya free hai aur paisa kab lagega, dono saaf likha hota hai.</p></li></ol></div></section>
+${guides.length > 3 ? '<label class="find">Find a video<input id="find" type="search" autocomplete="off" placeholder="Topic or comment word"></label><p id="none" hidden>No video found. Check the spelling.</p>' : ''}
+<ul class="cards${guides.length > 1 ? ' many' : ''}">${guides.map(g => `<li data-q="${esc((g.word + ' ' + g.video + ' ' + g.title + ' ' + g.card).toLowerCase())}"><a class="card" href="${hasPdf(g) ? u.pdf(g.slug) : u.guide(g.slug)}" data-page="${u.guide(g.slug)}" data-ig="${esc(g.reel || site.instagram)}">${thumb(g, u.thumb)}<div><h3>${esc(g.video)}</h3><p class="mute">${esc(g.card)}</p><span class="open">Open the PDF</span></div></a></li>`).join('')}</ul></div></section>
+<section class="band"><div class="w"><h2>How this page works</h2><ol class="how">
+<li>${icon('play')}<h3>Watch the video</h3><p>Get the topic in simple Hindi, with an everyday example.</p></li>
+<li>${icon('target')}<h3>Tap its thumbnail</h3><p>Find the same video on this page and open its PDF.</p></li>
+<li>${icon('book')}<h3>Follow the steps</h3><p>Every guide says what is free and when paying makes sense.</p></li></ol></div></section>
 </main>${footer}
 <dialog id="ask" aria-labelledby="ask-h"><img src="${logo}" alt="" width="96" height="96">
-<div class="s1"><h2 id="ask-h">Docs free hain. Ek chhota sa support?</h2><p>Instagram par video ko like aur nerdhexworld ko follow kar do. Zaroori nahi hai, docs dono tarah khulenge.</p><a class="btn ig" href="${esc(site.instagram)}" target="_blank" rel="noopener">Instagram par like aur follow karo</a><a class="skip go" href="#">Abhi nahi, docs kholo</a></div>
-<div class="s2" hidden><h2>Wapas aa gaye? Shukriya!</h2><p>Tumhare docs taiyaar hain.</p><a class="btn go" href="#">Docs kholo</a></div></dialog>`;
+<div class="s1"><h2 id="ask-h">The docs are free. Want to support us?</h2><p>Like the video and follow nerdhexworld on Instagram. It's optional, and the docs open either way.</p><a class="btn ig" href="${esc(site.instagram)}" target="_blank" rel="noopener">Like and follow on Instagram</a><a class="skip go" href="#">Not now, open the PDF</a></div>
+<div class="s2" hidden><h2>Welcome back</h2><p>Your PDF is ready.</p><a class="btn go" href="#">Open the PDF</a></div></dialog>`;
 
 const guideView = (g, u, logo) => {
   const lv = levelsOf(g);
   return `<div data-guide="${esc(g.slug)}">${header(u, logo)}<main>
-<div class="w top"><div><span class="word">${esc(g.word)}</span><h1>${esc(g.title)}</h1><p>${md(g.intro)}</p><p>${md(g.cost)}</p>${lv ? `<a class="btn" href="#${g.slug}-l1">Level 1 shuru karo</a>` : ''}</div>${lv ? comb(g, true) : ''}</div>
+<div class="w top"><div><span class="word">${esc(g.word)}</span><h1>${esc(g.title)}</h1><p>${md(g.intro)}</p><p>${md(g.cost)}</p>${lv ? `<a class="btn" href="#${g.slug}-l1">Start level 1</a>` : ''}${hasPdf(g) ? `<a class="skip pdf" href="${u.pdf(g.slug)}">Open as PDF</a>` : ''}</div>${lv ? comb(g, true) : ''}</div>
 ${g.blocks.map(b => block(b, g)).join('\n')}
-<div class="w band"><p class="mute">${md(g.checked)}</p><a href="${u.home}">Saare videos dekho</a></div></main>${footer}
+<div class="w band"><p class="mute">${md(g.checked)}</p><a href="${u.home}">See all videos</a></div></main>${footer}
 ${lv ? '<div class="bar"><div class="w"><span class="now-xp">0 XP</span><div class="track"><i></i></div><span class="now-rank"></span></div></div>' : ''}</div>`;
 };
 
 const fonts = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">';
 const page = ({ title, desc, body, up = '', url = '' }) => `<!DOCTYPE html>
-<html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}"><meta name="theme-color" content="#0a0d14"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${site.siteUrl ? `<meta property="og:url" content="${esc(site.siteUrl + url)}"><meta property="og:image" content="${esc(site.siteUrl)}logo.png">` : ''}
 <link rel="icon" type="image/svg+xml" href="${up}logo.svg">${fonts}<link rel="stylesheet" href="${up}style.css?v=${ver}"></head>
 <body>${body}<script src="${up}site.js?v=${ver}"></script></body></html>`;
 
+// Print layout: pdf.mjs turns these into content/pdf/<slug>.pdf
+const printBlock = (b, g) => {
+  const h = b.title ? `<h2>${esc(b.title)}</h2>` : '', f = n => n.toLocaleString('en-IN');
+  switch (b.type) {
+    case 'warning': return `<section class="keep box">${h}<p>${md(b.text)}</p></section>`;
+    case 'text': return `<section class="keep">${h}<p>${md(b.text)}</p></section>`;
+    case 'list': return `<section class="keep">${h}<ul>${b.items.map(i => `<li>${md(i)}</li>`).join('')}</ul></section>`;
+    case 'steps': return `<section>${h}<ol>${b.items.map(i => `<li>${md(i)}</li>`).join('')}</ol></section>`;
+    case 'table': return `<section class="keep">${h}<table><tr>${b.head.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${b.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</table></section>`;
+    case 'emergency': return `<section class="keep box red">${h}<p>${md(b.text)}</p></section>`;
+    case 'levels': return b.levels.map((l, i) => `<section class="keep lv"><div class="id"><span class="hx">${icon(l.icon)}</span><div><h2>Level ${i + 1}: ${esc(l.badge)}</h2><p>${esc(l.learn)}</p><p class="mute">${esc(l.time)} · ${esc(l.cost)}</p></div></div>
+${l.missions.map(m => `<div class="ms${m.boss ? ' boss' : ''}"><i></i><div><b>${m.boss ? 'Boss fight, ' : ''}+${m.xp} XP</b><br>${md(m.text)}</div></div>`).join('')}<p><strong>Worth paying?</strong> ${md(l.money)}</p></section>`).join('')
+      + `<section class="keep"><h2>Your score</h2><p>Add up the XP of the missions you ticked.</p><table><tr><th>XP</th><th>Rank</th></tr>${b.ranks.map((r, i) => `<tr><td>${f(r.from)}–${f(b.ranks[i + 1] ? b.ranks[i + 1].from - 1 : b.levels.flatMap(l => l.missions).reduce((s, m) => s + m.xp, 0))}</td><td>${esc(r.name)}</td></tr>`).join('')}</table></section>`;
+  }
+};
+fs.mkdirSync(path.join(root, 'print'), { recursive: true });
+for (const g of guides) fs.writeFileSync(path.join(root, 'print', g.slug + '.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(g.title)}</title>${fonts}<style>${rd('src/print.css')}</style></head><body>
+<header><img src="../brand/${site.logo}" alt="nerdhexworld logo"><div><p class="brand">${esc(site.name)}</p><h1>${esc(g.title)}</h1><p>${md(g.intro)}</p><p>${md(g.cost)}</p>${levelsOf(g) && site.siteUrl ? `<p>Play it online and save your score: <a href="${site.siteUrl}${g.slug}/">${esc(site.siteUrl.replace('https://', ''))}${g.slug}</a></p>` : ''}</div></header>
+<main>${g.blocks.map(b => printBlock(b, g)).join('\n')}<p class="mute keep">${md(g.checked)}<br>More guides: <a href="${esc(site.siteUrl || site.instagram)}">${esc((site.siteUrl || site.instagram).replace('https://', ''))}</a></p></main></body></html>`);
+
 const out = path.join(root, 'docs');
 fs.rmSync(out, { recursive: true, force: true });
 const wr = (f, s) => { const p = path.join(out, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s) };
-const homeDesc = 'nerdhexworld ke videos ke guides: links, steps aur free resources, simple Hinglish mein.';
-wr('index.html', page({ title: site.name, desc: homeDesc, body: homeView({ home: './', guide: s => s + '/', thumb: g => 'thumbs/' + g.thumb }, 'logo.svg') }));
-for (const g of guides) wr(`${g.slug}/index.html`, page({ title: g.title, desc: g.card, up: '../', url: g.slug + '/', body: guideView(g, { home: '../', guide: s => `../${s}/` }, '../logo.svg') }));
+const homeDesc = 'The docs for every nerdhexworld video: links, steps and free resources.';
+wr('index.html', page({ title: site.name, desc: homeDesc, body: homeView({ home: './', guide: s => s + '/', thumb: g => 'thumbs/' + g.thumb, pdf: s => `pdf/${s}.pdf` }, 'logo.svg') }));
+for (const g of guides) wr(`${g.slug}/index.html`, page({ title: g.title, desc: g.card, up: '../', url: g.slug + '/', body: guideView(g, { home: '../', guide: s => `../${s}/`, pdf: s => `../pdf/${s}.pdf` }, '../logo.svg') }));
 wr('style.css', css); wr('site.js', js); wr('.nojekyll', '');
 fs.copyFileSync(path.join(root, 'brand', site.logo), path.join(out, 'logo.svg'));
 const th = path.join(root, 'content/thumbs');
 fs.cpSync(th, path.join(out, 'thumbs'), { recursive: true });
+for (const g of guides) if (hasPdf(g)) { fs.mkdirSync(path.join(out, 'pdf'), { recursive: true }); fs.copyFileSync(pdfFile(g), path.join(out, 'pdf', g.slug + '.pdf')) }
 const png = path.join(root, 'brand', site.logo.replace('.svg', '.png'));
 if (fs.existsSync(png)) fs.copyFileSync(png, path.join(out, 'logo.png'));
 
 // One-file preview: every page is a view, chosen by the #hash.
 const data = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(root, 'brand', site.logo)).toString('base64');
-const u = { home: '#home', guide: s => '#' + s, thumb: g => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(th, g.thumb)).toString('base64') };
+const u = { home: '#home', pdf: s => `${site.siteUrl}pdf/${s}.pdf`, guide: s => '#' + s, thumb: g => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(th, g.thumb)).toString('base64') };
 const views = [['home', homeView(u, data)], ...guides.map(g => [g.slug, guideView(g, u, data)])];
 fs.writeFileSync(path.join(root, 'preview.html'), `<!DOCTYPE html>
-<html lang="hi-Latn"><head><meta charset="utf-8"><title>nerdhexworld guides</title><meta name="claude:search" content="Preview of the nerdhexworld guides website: a home page with a gallery of video thumbnails that open each video's docs, and the Cyber Hero guide, a six-level cyber security game in Hinglish with missions, boss fights, XP and badges. Dark page with a neon hexagon mascot in sunglasses."><meta name="viewport" content="width=device-width,initial-scale=1">${fonts}<style>${css}</style></head>
+<html lang="en"><head><meta charset="utf-8"><title>nerdhexworld guides</title><meta name="claude:search" content="Preview of the nerdhexworld guides website: a home page with a gallery of video thumbnails that open each video's docs, and the Cyber Hero guide, a six-level cyber security game with missions, boss fights, XP and badges. Dark page with a neon hexagon mascot in sunglasses."><meta name="viewport" content="width=device-width,initial-scale=1">${fonts}<style>${css}</style></head>
 <body>${views.map(([n, h]) => `<div class="view" data-view="${n}"${n === 'home' ? '' : ' hidden'}>${h}</div>`).join('')}
 <script>${js}
 {

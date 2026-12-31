@@ -5,7 +5,8 @@ The website for the guides that go with the nerdhexworld videos. One page per vi
 ## Add a guide for a new video
 1. Copy `content/_template.json` to `content/<word>.json` and fill it in. `slug` becomes the page address and `word` is the comment word.
 2. Put a square thumbnail in `content/thumbs/` and name it in `thumb`. `video` is the title under it, and `reel` is the Instagram link of the video (leave it empty to use the profile).
-3. Push to `main`. The site rebuilds and publishes itself.
+3. Run `node pdf.mjs` to make the PDF in `content/pdf/` (needs Google Chrome). Or put your own PDF there, named `<slug>.pdf`.
+4. Push to `main`. The site rebuilds and publishes itself.
 
 Block types: `text`, `steps`, `list`, `table`, `warning`, `emergency`, `levels` (the game layout, see `content/cyber.json`).
 Text fields accept `**bold**` and `[link](https://...)`.
@@ -18,4 +19,8 @@ Set `logo` in `site.json` to another file from `brand/` (`nerdhexworld-logo-n.sv
 `node build.mjs` writes the site to `docs/` and a one-file copy to `preview.html`. Nothing to install.
 
 ## The Instagram step
+A thumbnail opens the video's PDF. Android phones inside Instagram's own browser get the web page instead, because that browser cannot show PDFs.
+
 The first click on a thumbnail asks the visitor to like and follow, with a link to skip. Keep the skip link: Meta's spam policy does not allow pages that require a like or follow before showing content.
+
+All text on the site and in the PDFs is in English. After changing a guide, run `node pdf.mjs` again so its PDF matches.

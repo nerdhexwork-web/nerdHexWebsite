@@ -22,7 +22,7 @@
         l.classList.toggle('done', done); cell.classList.toggle('done', done);
         cell.classList.toggle('now', !done && !current);
         if (!done) current = true;
-        l.querySelector('.won').textContent = done ? 'Badge mil gaya: ' + l.dataset.badge : '';
+        l.querySelector('.won').textContent = done ? 'Badge earned: ' + l.dataset.badge : '';
       }
     };
     const save = () => { try { localStorage.setItem(key, JSON.stringify(boxes.filter(b => b.checked).map(b => b.id))) } catch {} draw() };
@@ -30,8 +30,8 @@
     const reset = g.querySelector('.reset');
     let armed = false;
     reset.addEventListener('click', () => {
-      if (!armed) { armed = true; reset.textContent = 'Pakka? Dobara tap karo'; return }
-      armed = false; reset.textContent = 'Score zero karo';
+      if (!armed) { armed = true; reset.textContent = 'Sure? Tap again'; return }
+      armed = false; reset.textContent = 'Reset score';
       boxes.forEach(b => b.checked = false); save();
     });
     draw();
@@ -44,6 +44,12 @@
     document.getElementById('none').hidden = n > 0;
   });
 
+  // Instagram's in-app browser on Android cannot show PDFs, so it gets the web page of the guide.
+  if (/Android/.test(navigator.userAgent) && /Instagram/.test(navigator.userAgent))
+    for (const c of document.querySelectorAll('.card')) {
+      c.href = c.dataset.page; c.querySelector('.open').textContent = 'Open the docs';
+      document.querySelectorAll('#ask .go').forEach(a => a.textContent = a.textContent.replace('PDF', 'docs'));
+    }
   // First click on a video: ask for a like and follow. It is a request, never a lock,
   // because Meta's spam policy bans pages that require engagement before showing content.
   const ask = document.getElementById('ask');
