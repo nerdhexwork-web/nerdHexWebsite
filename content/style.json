@@ -1,0 +1,94 @@
+{
+  "slug": "style",
+  "word": "STYLE",
+  "date": "2027-01-02",
+  "icon": "chat",
+  "video": "One video, many styles: 5 free AI skills",
+  "thumb": "style.jpg",
+  "title": "5 free AI skills that make videos in different styles",
+  "card": "Stickman, clay, pixel game, paper and a 66-style pack, with the real links, GitHub stars and steps.",
+  "facts": [
+    "Cost: ₹0",
+    "All MIT open source",
+    "First video: 10 seconds"
+  ],
+  "intro": "A skill is a set of instructions you add to an AI once. These five tell it how to draw a whole video with code, so you need no camera and no animator. Start with Stickman: we made a 10 second chai shop video with it on Claude's Free plan.",
+  "cost": "**Cost: ₹0 for the skills.** All five are open source under the MIT licence, and [skills work on Claude's Free plan](https://support.claude.com/en/articles/12512180-use-skills-in-claude). The Free plan has a usage limit, so start with short videos.",
+  "download": {
+    "label": "Get stickman.zip from its GitHub page (free)",
+    "url": "https://github.com/krishnagoswami52/stickman-skill/raw/main/stickman.zip"
+  },
+  "blocks": [
+    {
+      "type": "table",
+      "title": "The five skills",
+      "head": [
+        "Skill and look",
+        "GitHub stars"
+      ],
+      "rows": [
+        [
+          "[Stickman Skill](https://github.com/krishnagoswami52/stickman-skill): flat stickman film",
+          "★ 180+"
+        ],
+        [
+          "[Claymation](https://github.com/fournarin/claymation): clay toys, stop motion",
+          "★ 1,800+"
+        ],
+        [
+          "[Pixelcore](https://github.com/xikhar/pixelcore): old video game",
+          "★ 3,800+"
+        ],
+        [
+          "[Papercraft](https://github.com/xikhar/papercraft): pop-up book",
+          "★ 5,000+"
+        ],
+        [
+          "[Reel Skills](https://github.com/satyaxbt/reel-skills): 66 styles in one pack",
+          "★ 100+"
+        ]
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Which one should you use?",
+      "items": [
+        "**On Claude's Free plan:** start with Stickman. It is one small ZIP, and its author built it for the Free plan too.",
+        "**On a computer with a coding agent, such as Codex:** use Claymation, Pixelcore, Papercraft or Reel Skills. They draw with extra tools, such as Node.js and Chrome, that the agent has to be able to run or download. Each GitHub page has the install steps.",
+        "**Just want to look first?** Reel Skills has sample videos of its styles on its GitHub page."
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Make your first video with Stickman",
+      "items": [
+        "**Download** [stickman.zip](https://github.com/krishnagoswami52/stickman-skill/raw/main/stickman.zip) and don't unzip it. A computer is the easiest place to do this.",
+        "**Turn on file creation:** open [claude.ai](https://claude.ai), go to Settings, then Capabilities, and switch on **Code execution and file creation**.",
+        "**Upload it:** open [claude.ai/plugins](https://claude.ai/plugins), click **Add**, then **Upload plugin**, choose the ZIP and click **Upload**.",
+        "**Check it:** you should see **Stickman is added and ready to use**.",
+        "**Start a new chat** and paste the prompt below. Claude works for a while, then shows an MP4 you can play and download."
+      ]
+    },
+    {
+      "type": "text",
+      "title": "The prompt we used",
+      "text": "**/stickman Use stickman. Make a 10 second vertical 2D video of a chai shop. Sound effects yes, no voiceover, no music, no storyboard. Give me the MP4.** Change \"chai shop\" to your own idea."
+    },
+    {
+      "type": "list",
+      "title": "Save your free limit",
+      "items": [
+        "Ask for 10 seconds first. Long videos use much more of the limit.",
+        "Put every choice in the first message: length, shape, sound and voice. Each extra question costs a message.",
+        "If you see **Your free usage returns at** and a time, wait until then and type **Continue**.",
+        "Stickman can also speak Hindi with a free voice. Its author says the voice model is a download of about 350 MB, so try it after your first video."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Only use the real GitHub pages",
+      "text": "In December 2026, researchers reported [thousands of fake AI skills](https://www.esecurityplanet.com/threats/news-jfrog-malicious-ai-coding-skills-leaderboardcoup/) made to steal saved passwords. Use the links on this page, and never give a skill your passwords."
+    }
+  ],
+  "checked": "Star counts are rounded down from numbers dated 22 to 30 December 2026. Menu names, limits and stars can change."
+}
